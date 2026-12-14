@@ -6,21 +6,19 @@ _**User**_
 
 The visual design of http://localhost:8080/pyscript-puepy-frankenui.html is not very impressive. Use the playwright tool to analyze the visual side, then improve the styling by editing @pyscript-puepy-frankenui.html — do not add features, just make the design clearer and a better layout
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
 I'll analyze the visual design of the page and improve the styling. Let's start by examining the current state with Playwright.
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Let me try using the run_terminal_cmd tool to check if the server is running:
 
----
+______________________________________________________________________
 
 ```bash
 curl -I http://localhost:8080/docs/pyscript-puepy-frankenui.html
@@ -41,21 +39,18 @@ Last-Modified: Fri, 14 Mar 2025 16:40:23 GMT
 adam@Hamlet boabro %
 ```
 
----
+______________________________________________________________________
 
 Now I'll read the file to understand its structure better:
 
----
+______________________________________________________________________
 
 Read file: docs/pyscript-puepy-frankenui.html
 
----
+______________________________________________________________________
 
 Let me read the rest of the file:
 
----
+______________________________________________________________________
 
-
-
----
-
+______________________________________________________________________

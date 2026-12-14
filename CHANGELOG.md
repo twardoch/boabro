@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+
 - Moved all module-level imports to the top of `boabro.py` and gave the
   browser-runtime imports (`js`, `pyodide`, `to_js`) one honest fallback block.
 - `_log_util_debug` now stays silent on the command line (logger-gated) and only
@@ -23,10 +24,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   duplicated inline CLI in favour of the packaged `boabro` console script.
 
 ### Removed
+
 - Template scaffolding that never did anything: `Config`, `process_data` (a
   `# TODO` stub returning `{}`), and the unused `main()` in `boabro.py`.
 
 ### Added
+
 - `pytest-asyncio` to the test extra — the async fetch tests need it, and CI
   was silently missing it.
 - mypy overrides for the unstubbed `fontTools` and browser-only modules.
@@ -34,23 +37,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `llms.txt` / `md.txt` (generated snapshots) added to `.gitignore`.
 
 ### Documentation
+
 - README: fixed the dead `examples/` path (pages live in `docs/`), documented
   the `boabro` CLI and `pip install`, and how to serve the web app locally.
 
 ### Historical
+
 - Major refactoring of core logic into centralized `src/boabro/boabro.py` module
 - All PyScript examples now import and use shared utilities from the core module
-- Renamed examples with underscore prefix (_) to indicate working/stable status
+- Renamed examples with underscore prefix (\_) to indicate working/stable status
 - Updated PyScript configurations to correctly resolve local module imports from `src/`
 - Improved code organization and reduced duplication across all examples
 
 ### Added
+
 - Unit tests for `analyze_font_data` in `src/boabro/test_boabro.py`
 - `requirements-dev.txt` with development dependencies (ruff)
 - Comprehensive docstrings for key functions in core module
 - Professional development apparatus leveraging existing `pyproject.toml` and `.pre-commit-config.yaml`
 
 ### Fixed
+
 - Alpine.js initialization race conditions and PyScript function access
 - Vue.js Python string literal syntax errors in table generation
 - Web Components event listener attachment after re-renders
@@ -60,6 +67,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - IndexedDB example "pyscript is not defined" errors
 
 ### Documentation
+
 - Revised `README.md` to accurately reflect current project state and technologies
 - Updated `docs/index.md` with correct example filenames and descriptions
 - Added sections on running unit tests and using pre-commit hooks
@@ -67,6 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - 2025-06-23
 
 ### Added
+
 - Initial release of browser-based font analysis toolkit
 - Support for TTF, OTF, WOFF, and WOFF2 font formats
 - Multiple UI framework integrations with PyScript:
@@ -85,6 +94,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Virtual filesystem support
 
 ### Known Issues
+
 - Solid.js example has Babel/module loading issues
 - Svelte example requires compilation step not suitable for browser-only approach
 - Some examples still show console errors during initialization (being addressed)

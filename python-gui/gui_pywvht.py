@@ -54,7 +54,12 @@ IMAGE_EXTENSIONS: set[str] = {
 
 def _html_escape(text: str) -> str:
     """Minimal HTML entity escaping for untrusted path strings."""
-    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+    return (
+        text.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
 
 
 HTML = """\
@@ -373,7 +378,9 @@ class Api:
         for i, path in enumerate(self._paths):
             sel = " selected" if i in self._selected else ""
             escaped = _html_escape(path)
-            rows.append(f'<div class="file-row{sel}" data-index="{i}" data-path="{escaped}">{escaped}</div>')
+            rows.append(
+                f'<div class="file-row{sel}" data-index="{i}" data-path="{escaped}">{escaped}</div>'
+            )
         return "\n".join(rows)
 
     def _render_status(self) -> str:
@@ -386,7 +393,9 @@ class Api:
     def add_files(self, params: dict | None = None) -> str:  # noqa: ARG002
         """Open native file dialog, add chosen files, return updated list."""
         if self._window:
-            result = self._window.create_file_dialog(webview.FileDialog.OPEN, allow_multiple=True)
+            result = self._window.create_file_dialog(
+                webview.FileDialog.OPEN, allow_multiple=True
+            )
             if result:
                 self._add(list(result))
         self._selected.clear()
@@ -435,7 +444,10 @@ class Api:
         for p in paths:
             if not os.path.exists(p):
                 continue
-            if self._image_filter and os.path.splitext(p)[1].lower() not in IMAGE_EXTENSIONS:
+            if (
+                self._image_filter
+                and os.path.splitext(p)[1].lower() not in IMAGE_EXTENSIONS
+            ):
                 continue
             if p not in self._paths:
                 self._paths.append(p)
@@ -462,9 +474,13 @@ def _on_drop(e: dict, api: Api, window: webview.Window) -> None:
     if paths:
         api.handle_dropped_files(paths)
         html = api._render_file_list()
-        window.evaluate_js(f"document.getElementById('drop-zone').innerHTML = {json.dumps(html)};afterSwapSetup();")
+        window.evaluate_js(
+            f"document.getElementById('drop-zone').innerHTML = {json.dumps(html)};afterSwapSetup();"
+        )
         status = api._render_status()
-        window.evaluate_js(f"document.getElementById('status').innerHTML = {json.dumps(status)};")
+        window.evaluate_js(
+            f"document.getElementById('status').innerHTML = {json.dumps(status)};"
+        )
 
 
 def _bind_dnd(window: webview.Window, api: Api) -> None:

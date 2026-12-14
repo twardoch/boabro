@@ -35,9 +35,9 @@ Near-term work lives in `TODO.md`. The themes:
    render (`lit`, `preact-signals`, `webcomponents`, `solidjs`, `svelte`). Each is
    either fixed to import the core module cleanly or removed — a broken example
    teaches the wrong thing.
-2. **An offline end-to-end test.** One Playwright run that drives a real page with
+1. **An offline end-to-end test.** One Playwright run that drives a real page with
    the bundled font and asserts the family name appears, with no dependence on live
    font URLs or CDN availability in the assertions.
-3. **Deeper analysis, kept honest.** Surface `GSUB`/`GPOS` feature tags; add a CLI
+1. **Deeper analysis, kept honest.** Surface `GSUB`/`GPOS` feature tags; add a CLI
    `--compare` that diffs two fonts. Only what earns its place — no plugin
    framework, no PWA, no bundler.

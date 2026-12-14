@@ -6,43 +6,39 @@ _**User**_
 
 What’s the most current version of FontLab?
 
-
-
----
+______________________________________________________________________
 
 _**Assistant**_
 
 Let me search for information about the most current version of FontLab.
 
----
+______________________________________________________________________
 
 <details>
             <summary>Searched web "FontLab latest version current release" • **0** results</summary>
-        
+
 No results found
+
 </details>
 
----
+______________________________________________________________________
 
 Let me try another search method to get this information.
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Let me try one more approach.
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Based on my search, I can tell you that FontLab 8 is the most current version of FontLab. It's available for both Mac and Windows platforms. This is a significant upgrade from the previous versions (FontLab 7 and FontLab VI). You can get a free fully-functional 10-day trial version of FontLab 8 from their official website at fontlab.com.
 
 The progression of recent major versions has been:
+
 - FontLab Studio 5
 - FontLab VI (version 6)
 - FontLab 7
@@ -50,9 +46,6 @@ The progression of recent major versions has been:
 
 Would you like to know more specific details about FontLab 8 or any particular aspect of the software?
 
----
+______________________________________________________________________
 
-
-
----
-
+______________________________________________________________________

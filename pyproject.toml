@@ -8,45 +8,32 @@ requires-python = ">=3.10"
 license = "MIT"
 keywords = ["font", "typography", "analysis", "browser", "pyscript"]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: Implementation :: CPython",
-    "Programming Language :: Python :: Implementation :: PyPy",
-    "Topic :: Text Processing :: Fonts",
-    "Topic :: Multimedia :: Graphics",
-    "Environment :: Web Environment",
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
+  "Topic :: Text Processing :: Fonts",
+  "Topic :: Multimedia :: Graphics",
+  "Environment :: Web Environment",
 ]
 
-dependencies = [
-    "fontTools>=4.40.0",
-]
+dependencies = ["fontTools>=4.40.0"]
 
 
 [project.optional-dependencies]
 
-dev = [
-    "pre-commit>=3.6.0",
-    "ruff>=0.1.0",
-    "mypy>=1.0.0",
-    "pyupgrade>=3.19.0",
-]
+dev = ["pre-commit>=3.6.0", "ruff>=0.1.0", "mypy>=1.0.0", "pyupgrade>=3.19.0"]
 
-test = [
-    "pytest>=7.0.0",
-    "pytest-cov>=4.0.0",
-    "pytest-asyncio>=0.23.0",
-]
+test = ["pytest>=7.0.0", "pytest-cov>=4.0.0", "pytest-asyncio>=0.23.0"]
 
 
-all = [
-]
+all = []
 
 [project.scripts]
 boabro = "boabro.__main__:main"
-
 
 
 [[project.authors]]
@@ -61,10 +48,7 @@ Source = "https://github.com/twardoch/boabro"
 
 [build-system]
 build-backend = "hatchling.build"
-requires = [
-    "hatchling>=1.21.0", 
-    "hatch-vcs>=0.3.0"
-]
+requires = ["hatchling>=1.21.0", "hatch-vcs>=0.3.0"]
 
 
 [tool.coverage.paths]
@@ -72,22 +56,14 @@ boabro = ["src/boabro", "*/boabro/src/boabro"]
 tests = ["tests", "*/boabro/tests"]
 
 
-
 [tool.coverage.report]
-exclude_lines = [
-    "no cov",
-    "if __name__ == .__main__.:",
-    "if TYPE_CHECKING:",
-]
+exclude_lines = ["no cov", "if __name__ == .__main__.:", "if TYPE_CHECKING:"]
 
 [tool.coverage.run]
 source_pkgs = ["boabro", "tests"]
 branch = true
 parallel = true
-omit = [
-    "src/boabro/__about__.py",
-]
-
+omit = ["src/boabro/__about__.py"]
 
 
 [tool.hatch.build.hooks.vcs]
@@ -98,10 +74,8 @@ version-file = "src/boabro/__version__.py"
 packages = ["src/boabro"]
 
 
-
 [tool.hatch.envs.default]
-dependencies = [
-]
+dependencies = []
 
 [[tool.hatch.envs.all.matrix]]
 python = ["3.10", "3.11", "3.12"]
@@ -111,15 +85,19 @@ python = ["3.10", "3.11", "3.12"]
 test = "pytest {args:tests}"
 test-cov = "pytest --cov-report=term-missing --cov-config=pyproject.toml --cov=src/boabro --cov=tests {args:tests}"
 type-check = "mypy src/boabro tests"
-lint = ["ruff check src/boabro tests", "ruff format --respect-gitignore src/boabro tests"]
-fix = ["ruff check  --fix --unsafe-fixes src/boabro tests", "ruff format --respect-gitignore src/boabro tests"]
-
+lint = [
+  "ruff check src/boabro tests",
+  "ruff format --respect-gitignore src/boabro tests",
+]
+fix = [
+  "ruff check  --fix --unsafe-fixes src/boabro tests",
+  "ruff format --respect-gitignore src/boabro tests",
+]
 
 
 [tool.hatch.envs.lint]
 detached = true
-dependencies = [
-]
+dependencies = []
 
 
 [tool.hatch.envs.lint.scripts]
@@ -130,8 +108,7 @@ all = ["style", "typing"]
 
 
 [tool.hatch.envs.test]
-dependencies = [
-]
+dependencies = []
 
 [tool.hatch.envs.test.scripts]
 test = "python -m pytest -n auto -p no:briefcase {args:tests}"
@@ -174,31 +151,31 @@ line-length = 88
 
 [tool.ruff.lint]
 extend-select = [
-    "A",
-    "ARG",
-    "B",
-    "C",
-    "DTZ",
-    "E",
-    "EM",
-    "F",
-    "FBT",
-    "I",
-    "ICN",
-    "ISC",
-    "N",
-    "PLC",
-    "PLE",
-    "PLR",
-    "PLW",
-    "Q",
-    "RUF",
-    "S",
-    "T",
-    "TID",
-    "UP",
-    "W",
-    "YTT",
+  "A",
+  "ARG",
+  "B",
+  "C",
+  "DTZ",
+  "E",
+  "EM",
+  "F",
+  "FBT",
+  "I",
+  "ICN",
+  "ISC",
+  "N",
+  "PLC",
+  "PLE",
+  "PLR",
+  "PLW",
+  "Q",
+  "RUF",
+  "S",
+  "T",
+  "TID",
+  "UP",
+  "W",
+  "YTT",
 ]
 ignore = ["ARG001", "E501", "I001", "RUF001", "PLR2004", "EXE003", "ISC001"]
 
@@ -208,9 +185,6 @@ ignore = ["ARG001", "E501", "I001", "RUF001", "PLR2004", "EXE003", "ISC001"]
 "tests/*" = ["S101", "PLC0415"]
 # The CLI legitimately prints to stdout.
 "src/boabro/__main__.py" = ["T201"]
-
-
-
 
 
 [tool.pytest.ini_options]
@@ -251,12 +225,12 @@ histogram = true
 storage = "file"
 save-data = true
 compare = [
-    "min",    # Minimum time
-    "max",    # Maximum time
-    "mean",   # Mean time
-    "stddev", # Standard deviation
-    "median", # Median time
-    "iqr",    # Inter-quartile range
-    "ops",    # Operations per second
-    "rounds", # Number of rounds
-] 
+  "min",    # Minimum time
+  "max",    # Maximum time
+  "mean",   # Mean time
+  "stddev", # Standard deviation
+  "median", # Median time
+  "iqr",    # Inter-quartile range
+  "ops",    # Operations per second
+  "rounds", # Number of rounds
+]

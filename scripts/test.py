@@ -6,6 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+
 def run_command(cmd: str, check: bool = True) -> subprocess.CompletedProcess:
     """Run a shell command and return the result."""
     print(f"Running: {cmd}")
@@ -17,31 +18,35 @@ def run_command(cmd: str, check: bool = True) -> subprocess.CompletedProcess:
         sys.exit(1)
     return result
 
+
 def main():
     """Main test function."""
     # Change to project root
     project_root = Path(__file__).parent.parent
     subprocess.run(["cd", str(project_root)], shell=True)
-    
+
     print("🧪 Running boabro test suite...")
-    
+
     # Run linting
     print("🔍 Running linting...")
     run_command("python -m ruff check src/boabro tests")
-    
+
     # Run formatting check
     print("🎨 Checking formatting...")
     run_command("python -m ruff format --check src/boabro tests")
-    
+
     # Run type checking
     print("🔬 Running type checking...")
     run_command("python -m mypy src/boabro tests")
-    
+
     # Run unit tests
     print("🧪 Running unit tests...")
-    run_command("python -m pytest tests/ src/boabro/test_boabro.py -v --cov=src/boabro --cov-report=term-missing")
-    
+    run_command(
+        "python -m pytest tests/ src/boabro/test_boabro.py -v --cov=src/boabro --cov-report=term-missing"
+    )
+
     print("✅ All tests passed!")
+
 
 if __name__ == "__main__":
     main()

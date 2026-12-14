@@ -69,7 +69,9 @@ class FileList(QListWidget):
 
     def dropEvent(self, event):
         if event.mimeData().hasUrls():
-            paths = [u.toLocalFile() for u in event.mimeData().urls() if u.isLocalFile()]
+            paths = [
+                u.toLocalFile() for u in event.mimeData().urls() if u.isLocalFile()
+            ]
             window = self.window()
             if isinstance(window, MainWindow):
                 window.add_paths(paths)

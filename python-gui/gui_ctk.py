@@ -118,43 +118,75 @@ class App(customtkinter.CTk, TkinterDnD.DnDWrapper):
         ui_font = file_btn.cget("font")
 
         self._file_menu = CustomDropdownMenu(widget=file_btn, font=ui_font)
-        self._file_menu.add_option("Add Files", command=self._on_add, accelerator="CmdOrCtrl+O")
-        self._file_menu.add_option("Remove Selected", command=self._on_remove, accelerator="CmdOrCtrl+Backspace")
-        self._file_menu.add_option("Clear All", command=self._on_clear, accelerator="CmdOrCtrl+K")
+        self._file_menu.add_option(
+            "Add Files", command=self._on_add, accelerator="CmdOrCtrl+O"
+        )
+        self._file_menu.add_option(
+            "Remove Selected",
+            command=self._on_remove,
+            accelerator="CmdOrCtrl+Backspace",
+        )
+        self._file_menu.add_option(
+            "Clear All", command=self._on_clear, accelerator="CmdOrCtrl+K"
+        )
         self._file_menu.add_separator()
-        self._file_menu.add_option("Print Paths", command=self._on_print, accelerator="CmdOrCtrl+P")
+        self._file_menu.add_option(
+            "Print Paths", command=self._on_print, accelerator="CmdOrCtrl+P"
+        )
         self._file_menu.add_separator()
-        self._file_menu.add_option("Quit", command=self.destroy, accelerator="CmdOrCtrl+Q")
+        self._file_menu.add_option(
+            "Quit", command=self.destroy, accelerator="CmdOrCtrl+Q"
+        )
 
         edit_btn = self._menu_bar.add_cascade("Edit")
         self._edit_menu = CustomDropdownMenu(widget=edit_btn, font=ui_font)
-        self._edit_menu.add_option("Select All", command=self._on_select_all, accelerator="CmdOrCtrl+A")
-        self._edit_menu.add_option("Deselect All", command=self._on_deselect_all, accelerator="CmdOrCtrl+Shift+A")
+        self._edit_menu.add_option(
+            "Select All", command=self._on_select_all, accelerator="CmdOrCtrl+A"
+        )
+        self._edit_menu.add_option(
+            "Deselect All",
+            command=self._on_deselect_all,
+            accelerator="CmdOrCtrl+Shift+A",
+        )
 
         view_btn = self._menu_bar.add_cascade("View")
         self._view_menu = CustomDropdownMenu(widget=view_btn, font=ui_font)
-        self._view_menu.add_option("Images Only", command=self._toggle_images_only_from_menu, accelerator="CmdOrCtrl+I")
         self._view_menu.add_option(
-            "Show Table View", command=self._toggle_table_view_from_menu, accelerator="CmdOrCtrl+T"
+            "Images Only",
+            command=self._toggle_images_only_from_menu,
+            accelerator="CmdOrCtrl+I",
+        )
+        self._view_menu.add_option(
+            "Show Table View",
+            command=self._toggle_table_view_from_menu,
+            accelerator="CmdOrCtrl+T",
         )
 
     def _build_toolbar(self) -> None:
         toolbar = customtkinter.CTkFrame(self, corner_radius=6)
         toolbar.pack(fill=tk.X, padx=6, pady=(0, 4))
 
-        self._add_btn = customtkinter.CTkButton(toolbar, text="+", width=28, height=26, command=self._on_add)
+        self._add_btn = customtkinter.CTkButton(
+            toolbar, text="+", width=28, height=26, command=self._on_add
+        )
         self._add_btn.pack(side=tk.LEFT, padx=(4, 2), pady=4)
         CTkToolTip(self._add_btn, message="Add files (+)", delay=0.3)
 
-        self._remove_btn = customtkinter.CTkButton(toolbar, text="−", width=28, height=26, command=self._on_remove)
+        self._remove_btn = customtkinter.CTkButton(
+            toolbar, text="−", width=28, height=26, command=self._on_remove
+        )
         self._remove_btn.pack(side=tk.LEFT, padx=2, pady=4)
         CTkToolTip(self._remove_btn, message="Remove selected (−)", delay=0.3)
 
-        self._clear_btn = customtkinter.CTkButton(toolbar, text="✕", width=28, height=26, command=self._on_clear)
+        self._clear_btn = customtkinter.CTkButton(
+            toolbar, text="✕", width=28, height=26, command=self._on_clear
+        )
         self._clear_btn.pack(side=tk.LEFT, padx=2, pady=4)
         CTkToolTip(self._clear_btn, message="Clear all (✕)", delay=0.3)
 
-        self._print_btn = customtkinter.CTkButton(toolbar, text="✓", width=28, height=26, command=self._on_print)
+        self._print_btn = customtkinter.CTkButton(
+            toolbar, text="✓", width=28, height=26, command=self._on_print
+        )
         self._print_btn.pack(side=tk.LEFT, padx=2, pady=4)
         CTkToolTip(self._print_btn, message="Print paths (✓)", delay=0.3)
 
@@ -167,10 +199,14 @@ class App(customtkinter.CTk, TkinterDnD.DnDWrapper):
             checkbox_height=16,
         )
         self._images_checkbox.pack(side=tk.LEFT, padx=(6, 4), pady=4)
-        CTkToolTip(self._images_checkbox, message="Filter for image files only", delay=0.3)
+        CTkToolTip(
+            self._images_checkbox, message="Filter for image files only", delay=0.3
+        )
 
     def _build_center_layout(self) -> None:
-        self._center_frame = customtkinter.CTkFrame(self, corner_radius=0, fg_color="transparent")
+        self._center_frame = customtkinter.CTkFrame(
+            self, corner_radius=0, fg_color="transparent"
+        )
         self._center_frame.pack(fill=tk.BOTH, expand=True, padx=6, pady=(0, 4))
 
         self._sidebar_nav = CTkSidebarNavigation(self._center_frame, width=130)
@@ -181,7 +217,9 @@ class App(customtkinter.CTk, TkinterDnD.DnDWrapper):
         self._files_view = self._sidebar_nav.view("files")
         self._table_view = self._sidebar_nav.view("table")
 
-        self._list_frame = customtkinter.CTkScrollableFrame(self._files_view, corner_radius=6)
+        self._list_frame = customtkinter.CTkScrollableFrame(
+            self._files_view, corner_radius=6
+        )
         self._list_frame.pack(fill=tk.BOTH, expand=True, padx=4, pady=4)
 
         self._table_frame = customtkinter.CTkFrame(self._table_view, corner_radius=6)
@@ -250,7 +288,9 @@ class App(customtkinter.CTk, TkinterDnD.DnDWrapper):
             self._view_menu.set_checked(label, checked)
             return
         if hasattr(self._view_menu, "configure_option"):
-            self._view_menu.configure_option(label, text=f"{'✓ ' if checked else ''}{label}")
+            self._view_menu.configure_option(
+                label, text=f"{'✓ ' if checked else ''}{label}"
+            )
 
     def add_paths(self, paths: list[str]) -> None:
         image_only = self._images_only_var.get()
@@ -276,7 +316,9 @@ class App(customtkinter.CTk, TkinterDnD.DnDWrapper):
             row.destroy()
         self._rows.clear()
 
-        self._selected_indices = {idx for idx in self._selected_indices if 0 <= idx < len(self._paths)}
+        self._selected_indices = {
+            idx for idx in self._selected_indices if 0 <= idx < len(self._paths)
+        }
         width_px = max(10, self._list_frame.winfo_width() - 24)
 
         for index, path in enumerate(self._paths):
@@ -292,7 +334,9 @@ class App(customtkinter.CTk, TkinterDnD.DnDWrapper):
                 fg_color=base_color,
             )
             row.pack(fill=tk.X, padx=2, pady=1)
-            row.bind("<Button-1>", lambda event, idx=index: self._on_row_click(event, idx))
+            row.bind(
+                "<Button-1>", lambda event, idx=index: self._on_row_click(event, idx)
+            )
             self._rows.append(row)
 
         self._apply_selection_styles()
@@ -309,14 +353,20 @@ class App(customtkinter.CTk, TkinterDnD.DnDWrapper):
         self._table_data = values
 
         self._table.destroy()
-        self._table = CTkTable(master=self._table_frame, values=self._table_data, command=self._on_table_click)
+        self._table = CTkTable(
+            master=self._table_frame,
+            values=self._table_data,
+            command=self._on_table_click,
+        )
         self._table.pack(fill=tk.BOTH, expand=True, padx=4, pady=4)
 
         try:
             self._table_selector = CTkTableRowSelector(self._table)
             selector = self._table_selector
             if selector is not None and hasattr(selector, "set_selected_rows"):
-                selector.set_selected_rows([idx + 1 for idx in sorted(self._selected_indices)])
+                selector.set_selected_rows(
+                    [idx + 1 for idx in sorted(self._selected_indices)]
+                )
         except Exception:
             self._table_selector = None
 
@@ -386,11 +436,17 @@ class App(customtkinter.CTk, TkinterDnD.DnDWrapper):
             if index in self._selected_indices:
                 row.configure(fg_color=self._selected_color)
             else:
-                row.configure(fg_color=self._row_color_even if index % 2 == 0 else self._row_color_odd)
+                row.configure(
+                    fg_color=self._row_color_even
+                    if index % 2 == 0
+                    else self._row_color_odd
+                )
 
         selector = self._table_selector
         if selector is not None and hasattr(selector, "set_selected_rows"):
-            selector.set_selected_rows([idx + 1 for idx in sorted(self._selected_indices)])
+            selector.set_selected_rows(
+                [idx + 1 for idx in sorted(self._selected_indices)]
+            )
 
     def _on_drop(self, event: tk.Event[tk.Misc]) -> None:
         data = cast(str, getattr(event, "data", ""))
@@ -454,12 +510,20 @@ class App(customtkinter.CTk, TkinterDnD.DnDWrapper):
 
     def _on_images_checkbox_changed(self) -> None:
         if self._images_only_var.get():
-            filtered_paths = [path for path in self._paths if os.path.splitext(path)[1].lower() in IMAGE_EXTENSIONS]
+            filtered_paths = [
+                path
+                for path in self._paths
+                if os.path.splitext(path)[1].lower() in IMAGE_EXTENSIONS
+            ]
             if len(filtered_paths) != len(self._paths):
                 self._paths = filtered_paths
-                self._selected_indices = {idx for idx in self._selected_indices if 0 <= idx < len(self._paths)}
+                self._selected_indices = {
+                    idx for idx in self._selected_indices if 0 <= idx < len(self._paths)
+                }
                 self._anchor_index = (
-                    None if self._anchor_index is None else min(self._anchor_index, len(self._paths) - 1)
+                    None
+                    if self._anchor_index is None
+                    else min(self._anchor_index, len(self._paths) - 1)
                 )
                 self._refresh_all_views()
         self._sync_menu_checks()

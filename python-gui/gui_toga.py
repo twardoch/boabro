@@ -51,9 +51,15 @@ class FileListApp(toga.App):
         toolbar = toga.Box(style=Pack(direction=ROW, margin_bottom=10))
 
         toolbar.add(toga.Button("+", on_press=self._on_add, style=Pack(margin_right=5)))
-        toolbar.add(toga.Button("\u2212", on_press=self._on_remove, style=Pack(margin_right=5)))
-        toolbar.add(toga.Button("\u2715", on_press=self._on_clear, style=Pack(margin_right=5)))
-        toolbar.add(toga.Button("\u2713", on_press=self._on_print, style=Pack(margin_right=15)))
+        toolbar.add(
+            toga.Button("\u2212", on_press=self._on_remove, style=Pack(margin_right=5))
+        )
+        toolbar.add(
+            toga.Button("\u2715", on_press=self._on_clear, style=Pack(margin_right=5))
+        )
+        toolbar.add(
+            toga.Button("\u2713", on_press=self._on_print, style=Pack(margin_right=15))
+        )
         self._chk_images = toga.Switch("Images")
         toolbar.add(self._chk_images)
 
@@ -99,7 +105,9 @@ class FileListApp(toga.App):
 
     async def _on_add(self, widget: toga.Widget) -> None:
         try:
-            result = await self.main_window.dialog(toga.OpenFileDialog("Select Files", multiple_select=True))
+            result = await self.main_window.dialog(
+                toga.OpenFileDialog("Select Files", multiple_select=True)
+            )
             if result:
                 self._add_paths(list(result))
         except ValueError:

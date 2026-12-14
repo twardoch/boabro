@@ -5,12 +5,14 @@ These workflow files must be added manually to the repository due to GitHub App 
 ## Required Files
 
 1. **`ci.yml`** - Continuous Integration
+
    - Runs on push/PR to main and develop branches
    - Tests Python 3.10, 3.11, 3.12
    - Executes linting, type checking, and unit tests
    - Includes HTML example integration testing
 
-2. **`release.yml`** - Release Management
+1. **`release.yml`** - Release Management
+
    - Triggers on git tags matching pattern `v*`
    - Runs complete test suite across all Python versions
    - Builds multiplatform binaries (Linux, Windows, macOS)
@@ -20,8 +22,8 @@ These workflow files must be added manually to the repository due to GitHub App 
 ## Setup Instructions
 
 1. Copy workflow files to `.github/workflows/`
-2. Commit and push changes
-3. Workflows activate automatically
+1. Commit and push changes
+1. Workflows activate automatically
 
 ## Required Secrets
 

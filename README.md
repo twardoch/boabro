@@ -27,9 +27,9 @@ All of this happens in your browser tab. Nothing leaves your machine except the 
 PyScript embeds a Python interpreter (via WebAssembly/Pyodide) directly in the page. `fontTools` — the standard Python library for parsing OpenType fonts — runs inside that interpreter. The `boabro.py` module handles:
 
 1. Fetching font bytes from a URL (trying GitHub raw URLs, then CORS proxies, then direct fetch)
-2. Parsing with `fontTools.ttLib.TTFont`
-3. Extracting name table records, head table metrics, and the full glyph order
-4. Returning a structured dict the browser page can render
+1. Parsing with `fontTools.ttLib.TTFont`
+1. Extracting name table records, head table metrics, and the full glyph order
+1. Returning a structured dict the browser page can render
 
 ## The web app
 

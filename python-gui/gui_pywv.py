@@ -38,7 +38,12 @@ IMAGE_EXTENSIONS: set[str] = {
 
 
 def _html_escape(text: str) -> str:
-    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+    return (
+        text.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
 
 
 HTML = """\
@@ -344,7 +349,9 @@ class Api:
         for i, path in enumerate(self._paths):
             sel = " selected" if i in self._selected else ""
             escaped = _html_escape(path)
-            rows.append(f'<div class="file-row{sel}" data-index="{i}" data-path="{escaped}">{escaped}</div>')
+            rows.append(
+                f'<div class="file-row{sel}" data-index="{i}" data-path="{escaped}">{escaped}</div>'
+            )
         return "\n".join(rows)
 
     def _render_status(self) -> str:
@@ -366,7 +373,9 @@ class Api:
 
     def add_files(self) -> None:
         if self._window:
-            result = self._window.create_file_dialog(webview.FileDialog.OPEN, allow_multiple=True)
+            result = self._window.create_file_dialog(
+                webview.FileDialog.OPEN, allow_multiple=True
+            )
             if result:
                 self._add(list(result))
         self._selected.clear()
@@ -408,7 +417,10 @@ class Api:
         for p in paths:
             if not os.path.exists(p):
                 continue
-            if self._image_filter and os.path.splitext(p)[1].lower() not in IMAGE_EXTENSIONS:
+            if (
+                self._image_filter
+                and os.path.splitext(p)[1].lower() not in IMAGE_EXTENSIONS
+            ):
                 continue
             if p not in self._paths:
                 self._paths.append(p)

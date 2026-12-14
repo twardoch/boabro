@@ -6,65 +6,57 @@ _**User**_
 
 Use Tavily to tell me how old Adam Twardoch is
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
 I'll help you search for information about Adam Twardoch's age using Tavily's search capabilities.
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 I apologize, but I'm encountering an issue with the Tavily search. Let me try using an alternative search method.
 
----
+______________________________________________________________________
 
 <details>
             <summary>Searched web "Adam Twardoch font designer type director birth date age" • **0** results</summary>
-        
+
 No results found
+
 </details>
 
----
+______________________________________________________________________
 
 Let me try one more approach with Google search.
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 I apologize, but I'm having technical difficulties with the search tools at the moment. While I can see that Adam Twardoch is a well-known font technology expert, type director at Fontlab, and consultant for font-related projects, I cannot definitively determine his exact age from the available search results. Would you like me to try a different approach to find this information, or would you prefer to ask a different question?
 
----
+______________________________________________________________________
 
 _**User**_
 
 Try brave search
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
 I'll use Brave Search to find information about Adam Twardoch's age.
 
----
+______________________________________________________________________
 
-
-
----
+______________________________________________________________________
 
 Based on the Brave Search results, I can tell you that Adam Twardoch was born in 1975 in Poland. This information appears consistently across multiple sources, including his LinkedIn profile and other professional biographies. This would make him 48 or 49 years old, depending on when in 1975 he was born.
 
 He currently lives in Berlin and works as Director of Products at FontLab Ltd., and has had a long career in font technology and type design, including work with companies like MyFonts, Google, Adobe, Monotype, and Corel.
 
----
+______________________________________________________________________
 
-
-
----
-
+______________________________________________________________________
